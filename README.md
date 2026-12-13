@@ -1,56 +1,145 @@
-```markdown
-# Last Survivor
+# 🎮 Last Survivor – 2D Survival Action Game
 
-**Last Survivor** is a 2D top-down pixel-art survival action game developed using **Unity 6** and **C#**. Set on an isolated island, players must survive against escalating waves of enemies, gain experience, and strategically upgrade their abilities to stay alive as long as possible.
+**Last Survivor** is a 2D top-down pixel-art survival action game developed using **Unity 6 and C#**. Set on an isolated island, the game challenges players to survive increasingly difficult enemy waves, defeat powerful bosses, collect experience points, and upgrade their abilities to achieve the longest possible survival time.
 
-## Overview & Gameplay
+Inspired by reverse bullet-hell survival games, Last Survivor combines dynamic enemy spawning, automated area-of-effect combat, progressive difficulty, and strategic weapon upgrades into an engaging survival experience.
 
-Inspired by classic reverse bullet-hell survival games, *Last Survivor* focuses on movement, positioning, and real-time progression:
+---
 
-* **Wave-Based Survival & Boss Fights:** Players face repeating waves of distinct enemy types followed by boss encounters. With every completed cycle, enemy spawn intervals tighten to create a steady difficulty curve.
-* **Automated AoE Combat & Knockback:** The player periodically unleashes an expanding energy field that damages enemies inside its radius over time and applies knockback to create breathing room against crowds.
-* **XP & Weapon Progression System:** Defeating enemies grants experience points across a scaling 30-level progression curve. Leveling up pauses the action and opens an upgrade interface to boost weapon damage, attack speed, cooldown, and area range.
-* **Complete Game Loop & UI:** Includes an animated main menu, live survival timer, health and experience bars, floating damage numbers, pause functionality, and a game-over screen with instant replay.
+## 📌 Table of Contents
 
-## Development Process
+- [Game Overview](#-game-overview)
+- [Key Features](#-key-features)
+- [Gameplay Systems](#-gameplay-systems)
+- [Development Details](#-development-details)
+- [Controls](#-controls)
+- [Technology Stack](#-technology-stack)
+- [Getting Started](#-getting-started)
 
-The game was built from the ground up in Unity using a modular, component-driven workflow:
+---
 
-1. **World Design & 2D Rendering**
-   * Constructed a multi-layered island map using Unity's **2D Rectangular Tilemaps** for water, sandy terrain, decorative ground details, and an invisible perimeter collision boundary.
-   * Packed terrain sprites into a **Sprite Atlas** to prevent tile edge tearing and configured custom **Y-axis transparency sorting** with bottom-center sprite pivots so the player and enemies render dynamically in front of or behind one another based on vertical position.
+## 🎯 Game Overview
 
-2. **Player Movement & Animation**
-   * Sliced custom 64×64 pixel sprite sheets and built a **2D Simple Directional Blend Tree** in Unity's Animator to smoothly transition between idle and 4-directional walking states.
-   * Implemented normalized `Rigidbody2D` movement inside `FixedUpdate` for consistent frame-rate-independent physics, paired with a **Cinemachine 2D Follow Camera**.
+The objective is simple: **survive as long as possible!**
 
-3. **Enemy AI & Dynamic Wave Spawning**
-   * Created multiple enemy prefabs and a boss prefab driven by a shared `Enemy` controller that tracks player coordinates, flips sprites dynamically, and handles collision damage and knockback timers.
-   * Configured Unity's **Layer Collision Matrix** so airborne enemies pass freely over island water boundaries while still colliding with the player and weapons.
-   * Built an `EnemySpawner` that spawns waves just outside the moving camera viewport and reduces spawn intervals on each subsequent loop.
+Players navigate an isolated island while enemies spawn in increasingly challenging waves. Defeating enemies rewards experience points, allowing players to level up and enhance their weapons through strategic upgrades.
 
-4. **Combat, Leveling & Upgrade Architecture**
-   * Designed a reusable `Weapon` base class with serializable `WeaponStats` tiers to manage cooldown, duration, damage, range, and tick speed across upgrades.
-   * Built an automated AoE weapon prefab with smooth scale-up/scale-down animations and trigger-based enemy tracking (`OnTriggerEnter2D` / `OnTriggerExit2D`).
-   * Connected enemy defeats to an exponential XP leveling formula that triggers a time-paused upgrade selection UI.
+Each completed wave cycle increases the difficulty, introducing faster enemy spawns and challenging boss encounters.
 
-5. **UI, Audio & Final Build**
-   * Designed pixel-styled UI elements with **TextMeshPro**, including world-space floating damage pop-ups, health/XP sliders, a formatted survival timer (`MM:SS`), and animated menu buttons.
-   * Integrated looping retro background music and pitch-randomized sound effects routed through a **Unity Audio Mixer** with separate Music and Effects channels.
-   * Configured scenes and scalable UI layouts for standalone desktop and WebGL builds.
+## ✨ Key Features
 
-## Controls
+- **Wave-Based Enemy System:** Face repeating waves of different enemy types with progressively increasing difficulty.
+- **Boss Battles:** Encounter powerful boss enemies after regular wave cycles.
+- **Automated AoE Combat:** Release expanding energy attacks that damage nearby enemies and apply knockback.
+- **Experience & Leveling System:** Earn XP by defeating enemies and progress through a 30-level system.
+- **Weapon Upgrade System:** Enhance damage, attack speed, cooldown, and attack range.
+- **Dynamic Enemy AI:** Enemies track and pursue the player with collision-based damage mechanics.
+- **Complete Game Loop:** Includes an animated main menu, survival timer, health and XP bars, pause functionality, and game-over screen.
+- **Audio Integration:** Retro background music and randomized sound effects.
 
-| Action | Input |
-| :--- | :--- |
-| **Move** | `W` `A` `S` `D` or `Arrow Keys` |
-| **Pause / Resume** | `Esc` or `P` |
-| **Select Upgrade / Menu** | `Left Mouse Click` |
+## ⚔️ Gameplay Systems
 
-## Tech Stack
+### 1. World Design & 2D Rendering
+- Designed a multi-layered island environment using Unity 2D Tilemaps.
+- Created separate tilemap layers for water, sand, and decorative ground elements.
+- Implemented perimeter collision boundaries to restrict player movement.
+- Used Sprite Atlas to optimize sprite rendering and prevent tile-edge artifacts.
+- Configured Y-axis transparency sorting with bottom-center sprite pivots for accurate character and enemy rendering.
 
-* **Game Engine:** Unity 6 (Universal Render Pipeline 2D)
-* **Programming Language:** C#
-* **Core Systems & Packages:** Unity 2D Tilemap, Sprite Atlas, Cinemachine, TextMeshPro, Unity Audio Mixer
+### 2. Player Movement & Animation
+- Implemented responsive 2D player movement using C# and `Rigidbody2D`.
+- Used normalized movement calculations inside `FixedUpdate()` for consistent physics behavior.
+- Created directional idle and walking animations using Unity Animator.
+- Configured a 2D Simple Directional Blend Tree for smooth animation transitions.
+- Integrated Cinemachine 2D Follow Camera for dynamic camera tracking.
 
-```
+### 3. Enemy AI & Wave Spawning
+- Developed reusable enemy prefabs and a boss prefab using a shared `Enemy` controller.
+- Implemented player tracking, dynamic sprite flipping, collision damage, and knockback mechanics.
+- Configured Unity's Layer Collision Matrix to manage interactions between enemies, the player, water boundaries, and weapons.
+- Developed an `EnemySpawner` system to generate enemies outside the camera viewport.
+- Implemented progressive difficulty by reducing enemy spawn intervals across successive wave cycles.
+
+### 4. Combat, Leveling & Weapon Upgrades
+- Designed a reusable `Weapon` base class with configurable `WeaponStats`.
+- Implemented an automated Area-of-Effect (AoE) weapon with expanding and contracting attack animations.
+- Used `OnTriggerEnter2D()` and `OnTriggerExit2D()` to detect and track enemies within the attack radius.
+- Developed a scalable XP progression system with an exponential experience requirement.
+- Implemented a 30-level progression system that triggers an upgrade selection interface.
+- Paused gameplay during level-up events, allowing players to select weapon enhancements.
+
+### 5. User Interface & Audio
+- Designed pixel-art-inspired UI components using TextMeshPro.
+- Implemented health and experience bars, a survival timer (`MM:SS`), and floating damage indicators.
+- Created an animated main menu with interactive buttons.
+- Added pause/resume functionality and a game-over screen with instant replay.
+- Integrated background music and randomized sound effects using Unity Audio Mixer.
+- Configured separate Music and Effects audio channels.
+
+---
+
+## 🎮 Controls
+
+| Action | Key / Input |
+|---|---|
+| Move | `W`, `A`, `S`, `D` / Arrow Keys |
+| Pause / Resume | `Esc` / `P` |
+| Select Upgrade | Left Mouse Click |
+| Menu Navigation | Left Mouse Click |
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Game Engine | Unity 6 |
+| Programming Language | C# |
+| Rendering Pipeline | Universal Render Pipeline (2D) |
+| 2D Environment | Unity 2D Tilemap |
+| Sprite Optimization | Sprite Atlas |
+| Camera System | Cinemachine |
+| Animation | Unity Animator, Blend Trees |
+| UI Development | TextMeshPro |
+| Physics & Collision | Rigidbody2D, Colliders, Triggers |
+| Audio | Unity Audio Mixer |
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+- Unity Hub
+- Unity 6
+- Visual Studio or another compatible C# IDE
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+git clone [https://github.com/Thanmai-P/Last-Survivor-game.git](https://github.com/Thanmai-P/Last-Survivor-game.git)   ```
+
+2. Open Unity Hub.
+
+3. Select **Add Project from Disk** and choose the cloned project folder.
+
+4. Open the project using Unity 6.
+
+5. Open the Main Menu scene from the project's Scenes folder.
+
+6. Click **Play** in the Unity Editor to start the game.
+
+---
+
+## 👨‍💻 Development
+
+Developed using a modular, component-driven architecture in Unity, with reusable C# scripts, prefabs, and configurable weapon statistics to support scalable gameplay systems.
+
+**Project:** Last Survivor  
+**Engine:** Unity 6  
+**Language:** C#  
+**Category:** 2D Survival Action Game
+
