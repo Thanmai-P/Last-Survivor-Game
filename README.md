@@ -94,7 +94,7 @@ Each completed wave cycle increases the difficulty, introducing faster enemy spa
 | Category | Technologies |
 |---|---|
 | Game Engine | Unity 6 |
-| Programming Language | C# |
+| Programming Language | C |
 | Rendering Pipeline | Universal Render Pipeline (2D) |
 | 2D Environment | Unity 2D Tilemap |
 | Sprite Optimization | Sprite Atlas |
@@ -118,7 +118,6 @@ Follow these steps to run the project locally.
 ### Installation
 
 1. Clone the repository:
-
    ```bash
 git clone [https://github.com/Thanmai-P/Last-Survivor-game.git](https://github.com/Thanmai-P/Last-Survivor-game.git)   ```
 
@@ -140,6 +139,6 @@ Developed using a modular, component-driven architecture in Unity, with reusable
 
 **Project:** Last Survivor  
 **Engine:** Unity 6  
-**Language:** C#  
+**Language:** C
 **Category:** 2D Survival Action Game
 
