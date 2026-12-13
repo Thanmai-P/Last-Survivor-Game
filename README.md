@@ -26,6 +26,12 @@ Players navigate an isolated island while enemies spawn in increasingly challeng
 
 Each completed wave cycle increases the difficulty, introducing faster enemy spawns and challenging boss encounters.
 
+## 🎬 Gameplay Demo
+
+Watch the gameplay demonstration of **Last Survivor**, showcasing the island environment, player movement, enemy AI, combat mechanics, wave-based survival, and weapon upgrade system.
+
+📹 **[Watch Last Survivor – Gameplay Demo]([PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1mA3MhH-NywdmWIN5h6SJA3FZsNFy6ayU/view?usp=sharing))**
+
 ## ✨ Key Features
 
 - **Wave-Based Enemy System:** Face repeating waves of different enemy types with progressively increasing difficulty.
@@ -108,8 +114,6 @@ Each completed wave cycle increases the difficulty, introducing faster enemy spa
 
 ## 🚀 Getting Started
 
-Follow these steps to run the project locally.
-
 ### Prerequisites
 - Unity Hub
 - Unity 6
@@ -117,21 +121,21 @@ Follow these steps to run the project locally.
 
 ### Installation
 
-1. Clone the repository:
-   ```bash
-git clone [https://github.com/Thanmai-P/Last-Survivor-game.git](https://github.com/Thanmai-P/Last-Survivor-game.git)   ```
+1. **Clone the repository:**
 
-2. Open Unity Hub.
+   ```bash
+   git clone https://github.com/Thanmai-P/Last-Survivor-game.git
+   ```
+
+2. **Open Unity Hub.**
 
 3. Select **Add Project from Disk** and choose the cloned project folder.
 
 4. Open the project using Unity 6.
 
-5. Open the Main Menu scene from the project's Scenes folder.
+5. Open the Main Menu scene from the `Scenes` folder.
 
 6. Click **Play** in the Unity Editor to start the game.
-
----
 
 ## 👨‍💻 Development
 
