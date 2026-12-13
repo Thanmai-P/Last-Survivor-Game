@@ -30,7 +30,7 @@ Each completed wave cycle increases the difficulty, introducing faster enemy spa
 
 Watch the gameplay demonstration of **Last Survivor**, showcasing the island environment, player movement, enemy AI, combat mechanics, wave-based survival, and weapon upgrade system.
 
-📹 **[Watch Last Survivor – Gameplay Demo]([PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE](https://drive.google.com/file/d/1mA3MhH-NywdmWIN5h6SJA3FZsNFy6ayU/view?usp=sharing))**
+📹 **[Watch Last Survivor – Gameplay Demo](https://drive.google.com/file/d/1mA3MhH-NywdmWIN5h6SJA3FZsNFy6ayU/view?usp=sharing)**
 
 ## ✨ Key Features
 
