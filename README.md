@@ -1,6 +1,6 @@
 # 🎮 Last Survivor – 2D Survival Action Game
 
-**Last Survivor** is a 2D top-down pixel-art survival action game developed using **Unity 6 and C#**. Set on an isolated island, the game challenges players to survive increasingly difficult enemy waves, defeat powerful bosses, collect experience points, and upgrade their abilities to achieve the longest possible survival time.
+**Last Survivor** is a 2D top-down pixel-art survival action game developed using **Unity 6 and C**. Set on an isolated island, the game challenges players to survive increasingly difficult enemy waves, defeat powerful bosses, collect experience points, and upgrade their abilities to achieve the longest possible survival time.
 
 Inspired by reverse bullet-hell survival games, Last Survivor combines dynamic enemy spawning, automated area-of-effect combat, progressive difficulty, and strategic weapon upgrades into an engaging survival experience.
 
@@ -53,7 +53,7 @@ Watch the gameplay demonstration of **Last Survivor**, showcasing the island env
 - Configured Y-axis transparency sorting with bottom-center sprite pivots for accurate character and enemy rendering.
 
 ### 2. Player Movement & Animation
-- Implemented responsive 2D player movement using C# and `Rigidbody2D`.
+- Implemented responsive 2D player movement using C and `Rigidbody2D`.
 - Used normalized movement calculations inside `FixedUpdate()` for consistent physics behavior.
 - Created directional idle and walking animations using Unity Animator.
 - Configured a 2D Simple Directional Blend Tree for smooth animation transitions.
@@ -117,7 +117,7 @@ Watch the gameplay demonstration of **Last Survivor**, showcasing the island env
 ### Prerequisites
 - Unity Hub
 - Unity 6
-- Visual Studio or another compatible C# IDE
+- Visual Studio or another compatible C IDE
 
 ### Installation
 
@@ -139,7 +139,7 @@ Watch the gameplay demonstration of **Last Survivor**, showcasing the island env
 
 ## 👨‍💻 Development
 
-Developed using a modular, component-driven architecture in Unity, with reusable C# scripts, prefabs, and configurable weapon statistics to support scalable gameplay systems.
+Developed using a modular, component-driven architecture in Unity, with reusable C scripts, prefabs, and configurable weapon statistics to support scalable gameplay systems.
 
 **Project:** Last Survivor  
 **Engine:** Unity 6  
